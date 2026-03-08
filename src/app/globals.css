@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   Global Styles - Credit Score App
+   ============================================ */
+
+:root {
+  --color-primary: #2563eb;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-bg: #f8fafc;
+}
+
+body {
+  background-color: var(--color-bg);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ============================================
+   Score Gauge Animation
+   ============================================ */
+
+@keyframes fillScore {
+  from {
+    stroke-dashoffset: 283;
+  }
+}
+
+.score-gauge {
+  animation: fillScore 1.5s ease-out;
+}
+
+/* ============================================
+   Card Hover Effects
+   ============================================ */
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   Form Input Focus
+   ============================================ */
+
+.input-focus {
+  @apply transition-all duration-200;
+}
+
+.input-focus:focus {
+  @apply ring-2 ring-primary-500 border-primary-500 outline-none;
+}
+
+/* ============================================
+   Loading Spinner
+   ============================================ */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* ============================================
+   Risk Level Badge Colors
+   ============================================ */
+
+.badge-low {
+  @apply bg-green-100 text-green-800 border border-green-200;
+}
+
+.badge-medium {
+  @apply bg-yellow-100 text-yellow-800 border border-yellow-200;
+}
+
+.badge-high {
+  @apply bg-red-100 text-red-800 border border-red-200;
+}
+
+/* ============================================
+   Responsive Table
+   ============================================ */
+
+@media (max-width: 768px) {
+  .responsive-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
